@@ -24,9 +24,17 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- 两张提示图（同时提供外部文件覆盖能力：见 AppConfig.ImageInsert/ImageProxy） -->
-    <EmbeddedResource Include="..\..\不给插入.png" LogicalName="NoPlug.Assets.noinsert.png" />
-    <EmbeddedResource Include="..\..\不给起飞.png" LogicalName="NoPlug.Assets.notakeoff.png" />
+    <!-- 两张提示图（同时提供外部文件覆盖能力：见 AppConfig.ImageInsert/ImageProxy）。
+         如果存在 images-private\ 目录，优先用里面的同名图：这样本地可以换成自己的海报，
+         而仓库里保留中性默认图，不会把私人素材提交上去。 -->
+    <EmbeddedResource Include="..\..\不给插入.png" LogicalName="NoPlug.Assets.noinsert.png"
+                      Condition="!Exists('..\..\images-private\不给插入.png')" />
+    <EmbeddedResource Include="..\..\不给起飞.png" LogicalName="NoPlug.Assets.notakeoff.png"
+                      Condition="!Exists('..\..\images-private\不给起飞.png')" />
+    <EmbeddedResource Include="..\..\images-private\不给插入.png" LogicalName="NoPlug.Assets.noinsert.png"
+                      Condition="Exists('..\..\images-private\不给插入.png')" />
+    <EmbeddedResource Include="..\..\images-private\不给起飞.png" LogicalName="NoPlug.Assets.notakeoff.png"
+                      Condition="Exists('..\..\images-private\不给起飞.png')" />
     <!-- 程序图标：既作为 exe 图标，也内嵌给托盘用 -->
     <EmbeddedResource Include="icon.ico" LogicalName="NoPlug.Assets.app.ico" />
     <ApplicationIcon Include="icon.ico" />

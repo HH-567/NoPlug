@@ -33,7 +33,9 @@ if ($LASTEXITCODE -ne 0) { throw "dotnet publish 失败（退出码 $LASTEXITCOD
 # 把配置和图片一起放到 dist，方便直接拷走
 Copy-Item -Force (Join-Path $root 'src\NoPlug\settings.json') (Join-Path $out 'settings.json')
 foreach ($img in '不给插入.png', '不给起飞.png') {
-    $src = Join-Path $root $img
+    # images-private\ 优先（本地私有海报），否则用仓库里的中性默认图
+    $private = Join-Path $root (Join-Path 'images-private' $img)
+    $src = if (Test-Path $private) { $private } else { Join-Path $root $img }
     if (Test-Path $src) { Copy-Item -Force $src (Join-Path $out $img) }
 }
 foreach ($script in 'install.ps1', 'uninstall.ps1') {
