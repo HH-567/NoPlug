@@ -1,0 +1,80 @@
+{
+  // ===== 提示图片 =====
+  // 相对路径按程序目录（NoPlug.exe 所在目录）解析；文件不存在时自动使用内嵌图片。
+  "ImageInsert": "不给插入.png",
+  "ImageProxy": "不给起飞.png",
+
+  // ===== 存储设备 =====
+  "WatchStorage": true,
+  // Removable = 仅可移动磁盘；RemovableAndUsb = 再加上 USB 总线上的磁盘（USB 固态硬盘 / 移动硬盘盒）
+  "StorageScope": "RemovableAndUsb",
+  "IgnoredVolumeLabels": [ "恢复", "SYSTEM" ],
+  "IgnoredDriveLetters": [],
+
+  // ===== 网络 =====
+  "WatchProxy": true,
+  "WatchVirtualNic": true,
+  "TriggerOnProxyDisabled": false,
+
+  // 启动时已经插着的盘 / 已开着的虚拟网卡 / 已设置的代理，是否也算违规并一直提示到解除
+  // true（默认）= 只要处于违规状态就提示；false = 只对启动之后新发生的动作提示
+  "IncludePreexistingViolations": true,
+
+  // 虚拟网卡关键字：网卡名称 + 硬件描述 里包含任一词就判定（忽略大小写）
+  "VirtualNicKeywords": [
+    "VMware", "VirtualBox", "Hyper-V", "vEthernet", "WSL", "Docker",
+    "TAP-", "OpenVPN", "WireGuard", "Tailscale", "ZeroTier", "NordLynx",
+    "Radmin VPN", "SoftEther", "Hamachi", "ProtonVPN", "Psiphon",
+    "Clash", "Surge", "V2Ray", "Xray", "Shadowsocks", "sing-box", "Mihomo",
+    "Sangfor", "EasyConnect", "AnyConnect", "OpenConnect", "GlobalProtect",
+    "Citrix", "Fortinet", "SonicWall", "Pulse Secure", "Juniper",
+    "Loopback", "VPN"
+  ],
+  // 放行名单：本机必须保留的虚拟网卡写在这里，写了就不会提示。
+  // 例：本机常驻 Radmin VPN / Hyper-V 默认交换机，且不希望它们触发提示，就把对应描述写进来：
+  //   "Radmin VPN", "vEthernet (Default Switch)"
+  "VirtualNicExclusions": [
+    "Loopback Pseudo-Interface",
+    "Software Loopback",
+    "Teredo Tunneling",
+    "ISATAP",
+    "Radmin VPN"
+  ],
+
+  // ===== 界面 / 守护 =====
+  // 全屏提示最少停留秒数（0 = 违规解除后立即消失）
+  "OverlayMinSeconds": 2,
+  // 全屏提示最多停留秒数（0 = 不限制，直到违规解除）
+  "OverlayMaxSeconds": 0,
+  // 左下角是否显示触发原因（排查用，正式使用可关掉）
+  "ShowReasonOnOverlay": true,
+  // 全屏铺满方式：Cover = 等比放大裁掉左右铺满（默认，无黑边）；
+  //              Contain = 完整显示整张图（上下会留边）；Stretch = 拉伸铺满（会变形）
+  "OverlayFillMode": "Cover",
+  // 全屏期间是否拦截 Win 键 / Alt+Tab（默认 false，仍允许用户切走）
+  "BlockWindowsKeys": false,
+  // 托盘菜单“退出”密码 —— 请改掉默认值
+  "QuitPassword": "noPlug",
+  // 全屏盖住托盘时的兜底退出热键（全局生效，需要密码）
+  "HotkeyQuit": "Ctrl+Alt+Shift+Q",
+  // 退出暗号：按一下就直接退出程序，不需要密码（全屏挡住时也能用）；留空 = 关闭
+  "HotkeyPanic": "Alt+K",
+  // 提示被关掉 / 进程被结束后自动重新拉起
+  "StayResident": true,
+  // 随 Windows 登录自动启动（也可在托盘菜单里勾选）
+  "AutoStart": true,
+
+  // ===== 自动处置（阻断动作）=====
+  // 主界面上的开关会同步改这里。三个都可以单独关掉，只提示不处置。
+  // 检测到存储设备后自动弹出（卸载卷）：盘符从资源管理器消失，需重新插拔；有文件占用时会失败并记录原因
+  "AutoEjectStorage": false,
+  // 检测到系统代理被启用/更改后自动关闭（会先把原设置备份到 data\proxy-backup.json，可在界面一键恢复）
+  "AutoDisableProxy": true,
+  // 检测到虚拟网卡启用后自动禁用该网卡（需要管理员权限，失败了会记录原因，不会误伤物理网卡）
+  "AutoDisableVirtualNic": false,
+  // 自动处置后，全屏提示额外停留几秒，让人看清“已处置”
+  "RemediationHoldSeconds": 4,
+
+  // ===== 轮询 =====
+  "PollMilliseconds": 1000
+}

@@ -1,0 +1,22 @@
+# 构建产物
+bin/
+obj/
+dist/
+!dist-scripts/
+
+# 运行期数据（日志、代理备份、体检报告，可能含本机路径）
+data/
+
+# IDE / 临时
+.vs/
+.idea/
+*.user
+*.suo
+*.log
+
+# 系统
+Thumbs.db
+desktop.ini
+
+# 原始素材备份（含不宜公开的版本）
+.private-backup/

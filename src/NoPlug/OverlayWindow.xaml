@@ -1,0 +1,22 @@
+<Window x:Class="NoPlug.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="提示" WindowStyle="None" AllowsTransparency="True" Background="#FF000000"
+        ShowInTaskbar="False" Topmost="True" ResizeMode="NoResize"
+        WindowStartupLocation="Manual" UseLayoutRounding="True"
+        SnapsToDevicePixels="True" ShowActivated="True" Focusable="True">
+    <Grid x:Name="RootGrid" ClipToBounds="True">
+        <Image x:Name="Picture" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+        <Border x:Name="TextPanel" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                Margin="28,28,28,56" Padding="14,8" CornerRadius="10" Background="#99000000">
+            <StackPanel>
+                <TextBlock x:Name="ReasonText" Foreground="#D8E3FF" FontSize="22"
+                           FontFamily="Microsoft YaHei UI" TextWrapping="Wrap" />
+                <TextBlock x:Name="HintText" Foreground="#8FA6D8" FontSize="16" Margin="0,4,0,0"
+                           FontFamily="Microsoft YaHei UI"
+                           Text="解除后将自动恢复（托盘菜单可临时关闭监控）" />
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
